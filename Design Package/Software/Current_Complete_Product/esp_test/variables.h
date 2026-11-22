@@ -28,7 +28,7 @@ const float speakerOffDb = 30.0;                // dB plotted while the speaker 
 
 const unsigned long hearingResetDelay = 100;    // ms of high volume before hearing sensitivity resets to 0
 
-const float ledLux = 100000.0;                   // Lux at the eye while the white LEDs are on
+const float ledLux = 50000.0;                   // Lux at the eye while the white LEDs are on
 const unsigned long pupilDelay = 200;           // ms of white light before the pupil starts constricting
 const float pupilBaseline = 3.21;
 
