@@ -37,6 +37,24 @@ void safetyLoop(float dB) {
       unsigned long elapsedTime= currentTime-lastExposureTime;
       lastExposureTime= currentTime;
 
+      //secondary stop- time limit
+      // record when the trigger was first pulled. once it has been held
+      // for speakerTimeLimit, cut the speaker output to zero no matter what
+      // the microphone reads. stays off until the trigger goes LOW.
+      if (!triggerActive){
+        triggerActive= true;
+        triggerStartTime= currentTime;
+      }
+
+      if (!timeLimitReached && currentTime-triggerStartTime >= speakerTimeLimit){
+        logSafetyEvent(dB, "Time Limit Reached");
+        timeLimitReached= true;
+      }
+
+      if (timeLimitReached){
+        safetyGain= 0;   //speaker code turns the tone off and writes 0 to the volume pin when safetyGain is 0
+      }
+
       //read microphone
       // int sensorValue= analogRead(micPin);  // raw analog mic reading, 0-1023
 
@@ -129,6 +147,8 @@ void safetyLoop(float dB) {
       highReadingCount= 0;
       soundLimitEventLogged= false;
       lastExposureTime= currentTime;
+      triggerActive= false;   //next pull starts a new time limit
+      timeLimitReached= false;
       restoreSpeakerOutput();   //put the speaker output back to full for next activation
     }
   }

@@ -24,19 +24,22 @@ void speaker() {                                     // Control the speaker volu
   volume();
   if (volumePhase != 1) return;                                        // Speaker stays off between high phases
 
-  unsigned long time = millis();
+  // unsigned long time = millis();
 
-  if (time - lastTime3 >= sweep) {                                     // Pick a new random frequency every sweep milliseconds
-    lastTime3 = time;
+  // if (time - lastTime3 >= sweep) {                                  // Pick a new random frequency every sweep milliseconds
+  //   lastTime3 = time;
+  if (lastTime3 != volumePhaseStart) {                                 // New high phase: pick one random frequency for the whole phase
+    lastTime3 = volumePhaseStart;                                      // lastTime3 = start of the high phase that already has its frequency
     int mappedFreq = map(volumeLevel, LVmin, HVmax, minimumFrequency, maximumFrequency);   // Map volume PWM to frequency
     mappedFreq = constrain(mappedFreq, minimumFrequency, maximumFrequency);
     int lowFreq = max(mappedFreq - frequencyOffset, minimumFrequency);    // Keep the random offset inside the frequency range
     int highFreq = min(mappedFreq + frequencyOffset, maximumFrequency);
     speakerFreq = random(lowFreq, highFreq + 1);
     // tone(speakerPin, speakerFreq);
-    if (safetyGain <= 0) noTone(speakerPin);
-    else tone(speakerPin, speakerFreq);
+    if (safetyGain > 0) tone(speakerPin, speakerFreq);
   }
+
+  if (safetyGain <= 0) noTone(speakerPin);                             // Safety can still cut the tone partway through a phase
 }
 
 void volume() {              // Alternate random off and high volume phases, steering the running RMS toward RMSout

@@ -136,6 +136,13 @@ const int micPin= soundSensorPin;   // same mic as soundSensorPin (GPIO35, modul
 //currently placeholder and will be replaced with approved value
 const unsigned long maxExposureTime= 30000UL;  //30 seconds- max cumulative time allowed at/above exposureLimitDb before shutdown (placeholder)
 
+//secondary stop: maximum time the trigger can be held before the speaker is shut off,
+//no matter what the microphone reads. change this to adjust the limit
+const unsigned long speakerTimeLimit= 30000UL;  //30 seconds
+inline unsigned long triggerStartTime= 0;  //timestamp (ms) when the current trigger pull started
+inline bool triggerActive= false;  //true while the trigger is held (used to catch the start of each pull)
+inline bool timeLimitReached= false;  //latches TRUE once speakerTimeLimit is reached. cleared when trigger goes LOW
+
 //timing
 
 inline unsigned long lastSampleTime= 0;  //timestamp (ms) of the last microphone reading. used for the 50ms sample timer

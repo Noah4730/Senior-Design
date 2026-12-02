@@ -29,11 +29,11 @@ void batteryLoop(){
     // for (int i=0; i<8; i++){
     float pinMillivolts=analogReadMilliVolts(batteryPin);
     // for (int i=1; i<8; i++){
-    for (int i=1; i<3; i++){  
+    for (int i=1; i<3; i++){
       pinMillivolts+=analogReadMilliVolts(batteryPin);
     }
-   
-    pinMillivolts/=3.0;   
+
+    pinMillivolts/=3.0;
 
     //voltage at pin, scaled back up to the real battery voltage
     float batteryVoltage=(pinMillivolts/1000.0)*dividerRatio;
@@ -55,9 +55,9 @@ void batteryLoop(){
     //short warning every few seconds
     //non-blocking "cooldown" timer pattern.
     if (millis()-lastWarning >= warningInterval){
-      tone(buzzerPin, 2000, 200);   //play a 2000Hz tone on the buzzer for 200ms
+      // tone(buzzerPin, 2000, 200);   //play a 2000Hz tone on the buzzer for 200ms
       lastWarning=millis();          //reset the cooldown timer
-      Serial.println("Low battery"); //log the warning 
+      Serial.println("Low battery"); //log the warning
     }
   }
 }
